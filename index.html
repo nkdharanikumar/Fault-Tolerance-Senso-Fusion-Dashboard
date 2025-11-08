@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sensor Dashboard</title>
+  <link rel="icon" type="image/png" href="thermometer.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header>
+    <h1>Sensor Dashboard</h1>
+    <span id="clock">--:--:-- --</span>
+  </header>
+
+  <main class="dashboard-grid">
+    
+    <div class="card card-gauge">
+      <h3>Average Temperature</h3>
+      <div class="gauge-content">
+        <span id="temperature-value" class="gauge-text-display">-- °C</span>
+        
+        <div class="gauge-chart-container">
+          <canvas id="gaugeChart"></canvas>
+          <div id="gauge-needle"></div>
+          <div id="gauge-pivot"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card card-values">
+      <h3>Current Sensor Values</h3>
+      <div class="values-grid">
+        <div class="sensor-readout">
+          <span class="sensor-label">Sensor 1 (28cf3f8700000011)</span>
+          <span id="sensor-1-value" class="sensor-value">-- °C</span>
+          <div class="sensor-bar-container">
+            <div id="sensor-1-bar" class="sensor-bar" style="background-color: #1e88e5;"></div>
+          </div>
+        </div>
+        <div class="sensor-readout">
+          <span class="sensor-label">Sensor 2 (28e12902000224df)</span>
+          <span id="sensor-2-value" class="sensor-value">-- °C</span>
+          <div class="sensor-bar-container">
+            <div id="sensor-2-bar" class="sensor-bar" style="background-color: #43a047;"></div>
+          </div>
+        </div>
+        <div class="sensor-readout">
+          <span class="sensor-label">Sensor 3 (28d25c030002245b)</span>
+          <span id="sensor-3-value" class="sensor-value">-- °C</span>
+          <div class="sensor-bar-container">
+            <div id="sensor-3-bar" class="sensor-bar" style="background-color: #fbc02d;"></div>
+          </div>
+        </div>
+        <div class="sensor-readout">
+          <span class="sensor-label">Sensor 4 (28e22b030002248a)</span>
+          <span id="sensor-4-value" class="sensor-value">-- °C</span>
+          <div class="sensor-bar-container">
+            <div id="sensor-4-bar" class="sensor-bar" style="background-color: #e53935;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card card-history">
+      <h3>Temperature History</h3>
+      <div class="chart-container">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </div>
+
+    <div class="card card-faults">
+      <h3>Fault Log</h3>
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Sensor</th>
+              <th>Value</th>
+              <th>Timestamp</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="fault-table-body">
+            <tr><td colspan="4" style="text-align: center;">No faults detected</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="script.js"></script>
+</body>
+</html>
